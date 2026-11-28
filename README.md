@@ -7,12 +7,16 @@ Deezer API'sinde şarkı arayıp Telegram grubuna/kanalına sonuç gönderen bas
 - Gruba/kanala yazılan komutlar botun yanıtını aynı sohbete gönderir.
 - API anahtarı gerekmez (Deezer'ın herkese açık arama uç noktası kullanılır).
 
-## Mevcut kurulum (bu makine)
+## Mevcut kurulum (ücretsiz bulut)
 
-- Bot: **@DeezerMusicFinderBot** (token `.env` dosyasında)
-- Hedef grup: **t.me/footbolbasketboolanalizpro** (bot üye olarak eklendi; `/setprivacy` → DISABLED)
-- `.env` içinde `CHANNEL_ID` boş: bot komutun yazıldığı sohbete yanıt verir.
-- Botu başlatmak için klasörde **start_bot.bat** dosyasına çift tıkla (veya `python bot.py`). Oturum kapanınca bot durur; 7/24 için bir VPS/Görev Zamanlayıcı gerekir.
+- Bot: **@DeezerMusicFinderBot**
+- Hedef grup: **t.me/footbolbasketboolanalizpro** (bot üye; `/setprivacy` → DISABLED)
+- GitHub repo: `ectasarim25-create/deezer-music-finder` — https://github.com/ectasarim25-create/deezer-music-finder
+- Bot token'ı GitHub Actions secret olarak saklanıyor (`TELEGRAM_BOT_TOKEN`); koda/commit'e yazılmaz. Yerel `.env` sadece test içindir.
+- `.github/workflows/bot.yml`: her 6 saatte bir (`0 */6 * * *`, UTC) botu yeniden başlatır; her çalıştırma ~5 sa 58 dk sürer. Geçişte ~2 dk boşluk olabilir.
+- Ücretsiz kotayı korumak için GitHub Actions gerekiyor: repo 60 gün boyunca hiç aktivite olmazsa zamanlı iş akışları otomatik durur; ara sıra bir commit veya workflow dispatch yeterli.
+- Yerel Windows görevi (`DeezerMusicFinderBot`) devre dışı bırakıldı — aynı token ile iki bot aynı anda çalışmasın.
+- Botu durdurmak için GitHub → repo → Actions → workflow → **Disable workflow**. Manuel başlatmak için **Run workflow**.
 - Eski mesajlardaki `▶️ Önizleme` (bağlantı) tuşları tarayıcıda açılır; yeni aramalardaki `▶️ Önizleme (oynat)` tuşlarını kullan.
 
 ---
