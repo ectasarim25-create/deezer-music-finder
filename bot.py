@@ -15,7 +15,6 @@ import os
 from io import BytesIO
 
 import httpx
-import keep_alive
 from dotenv import load_dotenv
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.error import BadRequest
@@ -235,10 +234,6 @@ def main() -> None:
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("sarki", sarki))
     application.add_handler(CallbackQueryHandler(preview_callback, pattern="^prev:"))
-
-    if os.getenv("PORT"):
-        keep_alive.start()
-        log.info("Ping sunucusu başlatıldı (port %s)", os.getenv("PORT"))
 
     if CHANNEL_ID:
         log.info("Hedef kanal: %s", CHANNEL_ID)
